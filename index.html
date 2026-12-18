@@ -242,22 +242,19 @@ document.addEventListener("click", () => {
 
 </body>
   </main>
-
 <script>
 const song = document.getElementById("song");
 
 song.volume = 1;
 
-song.play().catch(() => {
-  const startMusic = () => {
-    song.play();
-  };
+function startMusic() {
+  song.play().catch(error => {
+    console.log("Music playback:", error);
+  });
+}
 
-  document.addEventListener("click", startMusic, { once: true });
-  document.addEventListener("touchstart", startMusic, { once: true });
-});
+window.addEventListener("load", startMusic);
+
+document.addEventListener("click", startMusic, { once: true });
+document.addEventListener("touchend", startMusic, { once: true });
 </script>
-
-</body>
-</html>
-</html>
