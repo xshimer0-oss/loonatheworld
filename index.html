@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dear LOONA</title>
+
+  <title>Dear LOONA ♡</title>
 
   <style>
     * {
@@ -13,11 +14,10 @@
 
     body {
       margin: 0;
-      padding: 40px 20px;
+      padding: 55px 22px;
       background: #fff;
-      color: #222;
+      color: #292929;
       font-family: Georgia, serif;
-      text-align: center;
     }
 
     main {
@@ -25,86 +25,175 @@
       margin: 0 auto;
     }
 
+    header {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
     h1 {
-      font-size: 32px;
+      font-size: 38px;
       font-weight: normal;
-      margin-bottom: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
     }
 
     .subtitle {
-      color: #888;
-      font-size: 12px;
-      letter-spacing: 3px;
-      margin-bottom: 45px;
+      color: #999;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
+
+    .divider {
+      width: 35px;
+      height: 1px;
+      background: #ccc;
+      margin: 35px auto;
     }
 
     .letter {
-      font-size: 17px;
-      line-height: 1.9;
-      text-align: left;
+      font-size: 16px;
+      line-height: 2;
       white-space: pre-line;
+      text-align: left;
     }
 
     .player {
-      margin-top: 45px;
-      padding: 20px;
+      margin-top: 55px;
+      padding: 25px 15px;
       border: 1px solid #eee;
+      text-align: center;
     }
 
     .now-playing {
       font-family: Arial, sans-serif;
-      font-size: 10px;
-      letter-spacing: 2px;
+      font-size: 9px;
+      letter-spacing: 3px;
       color: #999;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     .track {
-      font-size: 16px;
-      margin-bottom: 18px;
+      font-size: 17px;
+      margin-bottom: 20px;
     }
 
     button {
-      background: #222;
+      background: #292929;
       color: white;
       border: none;
-      padding: 12px 25px;
-      font-size: 13px;
+      padding: 12px 28px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
       cursor: pointer;
     }
 
+    button:hover {
+      background: #666;
+    }
+
     footer {
-      margin-top: 55px;
+      margin-top: 65px;
+      text-align: center;
       color: #aaa;
-      font-size: 12px;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 40px 22px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .letter {
+        font-size: 15px;
+      }
     }
   </style>
 </head>
 
 <body>
+
   <main>
-    <h1>Dear LOONA</h1>
-    <div class="subtitle">ALWAYS TWELVE, ALWAYS ONE</div>
+
+    <header>
+      <h1>Dear LOONA</h1>
+      <div class="subtitle">ALWAYS TWELVE, ALWAYS ONE</div>
+      <div class="divider"></div>
+    </header>
 
     <div class="letter">
 To LOONA,
 
-Thank you for everything.
+I don't think words will ever be enough to describe
+how much you have meant to us.
 
-Thank you for the music, the memories,
-the moments, and all the happiness
-you brought into our lives.
+Twelve girls, twelve different personalities,
+twelve beautiful voices, and one story
+that brought so many people together.
 
-No matter where life takes each of you,
-I hope you continue to find happiness
-and follow your own paths.
+To HeeJin, thank you for being the beginning
+of something so special.
+To HyunJin, thank you for your warmth
+and the happiness you bring.
+To HaSeul, thank you for your gentle heart
+and for always being a source of comfort.
+To YeoJin, thank you for growing up
+in front of us and sharing your light.
+To ViVi, thank you for your quiet strength
+and your unforgettable presence.
+To Kim Lip, thank you for your passion
+and the confidence you inspire.
+To JinSoul, thank you for your beautiful voice
+and the colors you brought to LOONA.
+To Choerry, thank you for your endless energy
+and the smile you share with everyone.
+To Yves, thank you for your artistry,
+your courage, and your honesty.
+To Chuu, thank you for reminding us
+how beautiful kindness can be.
+To Go Won, thank you for your unique charm
+and the magic you brought to every moment.
+And to HyeJu, thank you for your strength,
+your honesty, and for being yourself.
 
-You will always have a special place
-in our hearts.
+You may be taking different paths now.
+Some of you are making new music,
+some are exploring new opportunities,
+and some are discovering entirely new dreams.
 
-With love,
+And that's okay.
+
+We don't need everything to stay the same
+to continue loving what it once was.
+
+I hope every single one of you finds happiness,
+peace, success, and people who appreciate you
+for exactly who you are.
+
+Thank you for every song, every performance,
+every smile, and every memory.
+
+Thank you for giving us a universe
+we will never forget.
+
+No matter where you go,
+you will always be twelve in our hearts.
+
+This isn't goodbye.
+It's simply a thank you.
+
+With all our love,
 ORBIT
     </div>
+
+    <div class="divider"></div>
 
     <div class="player">
       <div class="now-playing">NOW PLAYING</div>
@@ -118,8 +207,9 @@ ORBIT
     </div>
 
     <footer>
-      LOONA — FOREVER IN OUR HEARTS
+      LOONA — FOREVER IN OUR HEARTS ♡
     </footer>
+
   </main>
 
   <script>
@@ -128,8 +218,11 @@ ORBIT
 
     button.addEventListener("click", function() {
       if (song.paused) {
-        song.play();
-        button.textContent = "Ⅱ PAUSE";
+        song.play().then(() => {
+          button.textContent = "Ⅱ PAUSE";
+        }).catch(error => {
+          console.log("Playback error:", error);
+        });
       } else {
         song.pause();
         button.textContent = "▶ PLAY";
@@ -140,5 +233,6 @@ ORBIT
       button.textContent = "▶ PLAY";
     });
   </script>
+
 </body>
 </html>
