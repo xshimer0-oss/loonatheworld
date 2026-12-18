@@ -241,4 +241,23 @@ document.addEventListener("click", () => {
 </script>
 
 </body>
+  </main>
+
+<script>
+const song = document.getElementById("song");
+
+song.volume = 1;
+
+song.play().catch(() => {
+  const startMusic = () => {
+    song.play();
+  };
+
+  document.addEventListener("click", startMusic, { once: true });
+  document.addEventListener("touchstart", startMusic, { once: true });
+});
+</script>
+
+</body>
+</html>
 </html>
