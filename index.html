@@ -242,19 +242,3 @@ document.addEventListener("click", () => {
 
 </body>
   </main>
-<script>
-const song = document.getElementById("song");
-
-song.volume = 1;
-
-function startMusic() {
-  song.play().catch(error => {
-    console.log("Music playback:", error);
-  });
-}
-
-window.addEventListener("load", startMusic);
-
-document.addEventListener("click", startMusic, { once: true });
-document.addEventListener("touchend", startMusic, { once: true });
-</script>
