@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To. LOONA — A Letter From ORBIT</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #222;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 100px 28px 60px;
+  min-height: 100vh;
+  animation: appear 2s ease both;
+}
+
+.date {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 3px;
+  color: #999;
+  margin-bottom: 65px;
+}
+
+h1 {
+  font-size: 42px;
+  font-weight: normal;
+  margin: 0 0 48px;
+  letter-spacing: -1px;
+}
+
+.letter {
+  font-size: 16px;
+  line-height: 2.15;
+  color: #555;
+}
+
+.letter p {
+  margin: 0 0 25px;
+}
+
+.signature {
+  margin-top: 45px;
+  font-size: 19px;
+  font-style: italic;
+  color: #222;
+}
+
+.music {
+  margin-top: 100px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+  font: 10px Arial, sans-serif;
+  letter-spacing: 2px;
+  color: #777;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+button {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  color: #444;
+}
+
+audio {
+  display: none;
+}
+
+.progress {
+  flex: 1;
+  height: 2px;
+  background: #eee;
+}
+
+.bar {
+  width: 0%;
+  height: 2px;
+  background: #777;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media(max-width: 500px) {
+  .page {
+    padding: 75px 25px 45px;
+  }
+  h1 {
+    font-size: 36px;
+  }
+  .letter {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <div class="date">DECEMBER 2026 · A LETTER FROM ORBIT</div>
+
+  <h1>To. LOONA</h1>
+
+  <section class="letter">
+
+    <p>Dear LOONA,</p>
+
+    <p>
+    We miss you more than words could ever explain.
+    Sometimes, we still find ourselves looking back
+    at the days when all twelve of you stood together,
+    not knowing how much those moments would mean
+    to us one day.
+    </p>
+
+    <p>
+    We miss the music, the stages, the laughter,
+    the little moments and the feeling of being
+    part of something so special.
+    </p>
+
+    <p>
+    Even though your paths have taken different
+    directions, we are genuinely happy to see each
+    of you finding your own way. Heejin, Hyunjin,
+    Haseul, Yeojin, Vivi, Kim Lip, Jinsoul, Choerry,
+    Yves, Chuu, Gowon and Hyeju — we hope life
+    brings you everything you have ever dreamed of.
+    </p>
+
+    <p>
+    Thank you for every song, every performance,
+    every memory and every feeling your music
+    gave us. Your voices accompanied us through
+    moments you will probably never know about.
+    </p>
+
+    <p>
+    We wish we could experience it all again,
+    just one more time. But even if those days
+    are behind us, they will never stop being
+    a part of our lives.
+    </p>
+
+    <p>
+    Wherever you are, whatever you do,
+    we will always be grateful that we got
+    to experience LOONA.
+    </p>
+
+    <p>You will always be our twelve.</p>
+
+    <div class="signature">
+      With love, ORBIT ♡
+    </div>
+
+  </section>
+
+  <div class="music">
+    NOW PLAYING — YVES · DIM
+
+    <div class="controls">
+      <button id="play" aria-label="Play or pause">Ⅱ</button>
+      <div class="progress">
+        <div class="bar" id="bar"></div>
+      </div>
+      <span id="time">0:00</span>
+    </div>
+  </div>
+
+  <audio id="song" autoplay loop preload="auto">
+    <source src="dim.mp3" type="audio/mpeg">
+  </audio>
+
+</main>
+
+<script>
+const song = document.getElementById("song");
+const play = document.getElementById("play");
+const bar = document.getElementById("bar");
+const time = document.getElementById("time");
+
+song.volume = 0.7;
+
+function startMusic() {
+  song.play().then(() => {
+    play.textContent = "Ⅱ";
+  }).catch(() => {});
+}
+
+startMusic();
+
+play.addEventListener("click", () => {
+  if (song.paused) {
+    startMusic();
+  } else {
+    song.pause();
+    play.textContent = "▶";
+  }
+});
+
+song.addEventListener("timeupdate", () => {
+  if (song.duration) {
+    bar.style.width =
+      (song.currentTime / song.duration * 100) + "%";
+
+    const m = Math.floor(song.currentTime / 60);
+    const s = Math.floor(song.currentTime % 60);
+    time.textContent = m + ":" + String(s).padStart(2, "0");
+  }
+});
+
+document.addEventListener("click", () => {
+  if (song.paused) startMusic();
+}, { once: true });
+</script>
+
+</body>
+</html>
